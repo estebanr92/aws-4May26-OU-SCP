@@ -1,0 +1,34 @@
+# Terraform state — contains sensitive resource IDs and may contain secrets
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+
+# Terraform working directory — downloaded provider plugins (large, reproducible via init)
+.terraform/
+
+# Provider lock file is safe to commit — keeps provider versions consistent across machines
+# .terraform.lock.hcl  ← intentionally NOT ignored
+
+# Variable files — may contain secrets, account IDs, or environment-specific values
+*.tfvars
+*.tfvars.json
+# Exception: if you have a non-secret example file, commit it explicitly:
+# !example.tfvars
+
+# Terraform plan output files — binary, environment-specific
+*.tfplan
+*.plan
+
+# Crash logs
+crash.log
+crash.*.log
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
